@@ -8,6 +8,13 @@
     --radius: 16px;
 }
 
+/* Global reset + box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html,
 body {
     margin: 0;
@@ -18,24 +25,17 @@ body {
     background: var(--bg);
     color: #e6eef8;
     line-height: 1.6;
-    overflow-x: hidden;
-    /* stop horizontal scroll */
+    overflow-x: hidden; /* stop horizontal scroll */
 }
-
 
 /* Layout */
-
 .container {
     width: 100%;
-    /* full width */
     margin: 0;
     padding: 0;
-    /* no side padding */
 }
 
-
 /* Header */
-
 header {
     display: flex;
     justify-content: space-between;
@@ -83,9 +83,7 @@ nav a:hover {
     color: var(--accent2);
 }
 
-
 /* Buttons */
-
 .btn {
     padding: 12px 18px;
     border-radius: 12px;
@@ -116,13 +114,11 @@ nav a:hover {
     color: white;
 }
 
-
 /* Hero */
-
 .hero {
     padding: 100px 20px 60px;
-    /* keep some breathing room */
     position: relative;
+    overflow: hidden; /* stop bg-shapes from causing scroll */
 }
 
 .hero-grid {
@@ -153,9 +149,7 @@ h1 {
     color: var(--accent2);
 }
 
-
 /* Background Shapes */
-
 .bg-shape {
     position: absolute;
     border-radius: 50%;
@@ -180,9 +174,7 @@ h1 {
     background: linear-gradient(90deg, #f97316, #f43f5e);
 }
 
-
 /* Cards */
-
 .card {
     background: rgba(255, 255, 255, 0.05);
     border-radius: var(--radius);
@@ -196,9 +188,7 @@ h1 {
     transform: translateY(-5px);
 }
 
-
 /* Projects */
-
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -241,9 +231,7 @@ h1 {
     font-size: 14px;
 }
 
-
 /* Skills */
-
 .skills {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -273,12 +261,10 @@ h1 {
     transition: width 1.5s ease;
 }
 
-
 /* Contact */
-
 .contact-card {
     display: grid;
-    grid-template-columns: 1fr 300px;
+    grid-template-columns: 1fr minmax(250px, 300px);
     gap: 20px;
 }
 
@@ -299,6 +285,7 @@ textarea {
     color: white;
     font-size: 15px;
     transition: all 0.3s ease;
+    box-sizing: border-box;
 }
 
 input:focus,
@@ -307,9 +294,7 @@ textarea:focus {
     box-shadow: 0 0 0 2px var(--accent2);
 }
 
-
 /* Animations */
-
 @keyframes float {
     from {
         transform: translateY(0);
@@ -330,9 +315,7 @@ textarea:focus {
     transform: translateY(0);
 }
 
-
 /* Responsive */
-
 @media (max-width: 768px) {
     .hero-grid,
     .contact-card {
@@ -360,5 +343,11 @@ textarea:focus {
         border: none;
         color: white;
         cursor: pointer;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills {
+        grid-template-columns: 1fr;
     }
 }
